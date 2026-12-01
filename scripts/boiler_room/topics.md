@@ -3,7 +3,7 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-11-27 (No. 005)
+Last updated: 2026-12-01 (No. 006)
 
 ## Core themes (always in scope)
 - Software factories: agents carrying work from ticket to verified PR, human gates, adoption
@@ -20,11 +20,15 @@ Last updated: 2026-11-27 (No. 005)
   identity and per-agent IDs with a named owner (promoted the identity entry after No. 001–003);
   secrets within an agent's reach and agent-framework supply chain (No. 005)
 - Model choice and portability: private evals, pricing, multi-model harnesses
+- Approval and authorization policy: approvals as policy files in the repo, merge-risk scores,
+  per-tool approval reviewers, admins gating self-written automations (No. 004, 005); authorization
+  drift, where permission replies or compaction summaries loosen an agent's rules, and keeping
+  must-hold deny rules in managed settings (No. 006) (promoted after No. 004–006)
 
 ## Systems to track (coding agents and agent apps)
 - Claude Code, Claude apps and Claude Managed Agents (Anthropic)
 - Codex and ChatGPT agent features (OpenAI)
-- Cursor (now part of SpaceX)
+- Grok Build, formerly Cursor (SpaceX): desktop app, rebuilt Agents Window, TUI
 - Devin (Cognition)
 - Gemini Enterprise, Gemini apps, Antigravity and Stitch Loop (Google)
 - GitHub Copilot and Microsoft Copilot (Autopilot, Cowork)
@@ -42,11 +46,10 @@ Last updated: 2026-11-27 (No. 005)
   windows and per-action approval (No. 003)
 - Tool gateways and credential proxies that keep secrets outside the agent, and gateways that judge
   each tool call against the user's intent (No. 003, 004)
-- Approval policies as files: agents approving routine changes under a policy kept in the repo,
-  merge-risk scores and per-tool approval reviewers (No. 004); admins gating Bots that write their
-  own automations (Devin, No. 005)
 - MCP as the front door: skills, tasks and elicitation over MCP, and platforms requiring agents to
   use MCP and identify as agentic (No. 004)
+- Compaction as an attack and reliability surface: summaries placed in the user's slot, rules that
+  survive compaction but stop being followed (CSA note and three papers, No. 006)
 
 ## Retired (no longer tracked; note the edition)
 - (none yet)
