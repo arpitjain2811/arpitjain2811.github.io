@@ -3,14 +3,16 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-12-01 (No. 006)
+Last updated: 2026-12-04 (No. 007)
 
 ## Core themes (always in scope)
-- Software factories: agents carrying work from ticket to verified PR, human gates, adoption
+- Software factories: agents carrying work from ticket to verified PR, human gates, adoption;
+  factory flow and gates defined as reviewed code (Warp Factory Blueprints, No. 007)
 - Harness engineering: agents files, skills, hooks, sandboxes, guides and sensors
 - Verification and code review for agent-written code: review agents, proof artifacts, merge-risk
   scoring, production as the oracle (shadow traffic, fingerprinted diffs, verifiers that get gamed;
-  Anthropic's Rust migration, No. 005)
+  Anthropic's Rust migration, No. 005); merge-risk skills and agents that stamp merges (Warp,
+  Ramp, No. 007)
 - Loop engineering and long-running agents: goals, checkpoints, background and always-on agents
   (promoted the always-on "teammate" entry after No. 001–003)
 - Manager agents and multi-agent orchestration: a lead or coordinating agent assigning work to
@@ -18,7 +20,8 @@ Last updated: 2026-12-01 (No. 006)
 - AI-first team structures and roles: team size, reviewer load, hiring, measuring productivity
 - Agent security and identity: sandboxes, permissions, prompt injection, OAuth, delegated user
   identity and per-agent IDs with a named owner (promoted the identity entry after No. 001–003);
-  secrets within an agent's reach and agent-framework supply chain (No. 005)
+  secrets within an agent's reach and agent-framework supply chain (No. 005); tool gateways and
+  credential proxies that keep secrets outside the agent (promoted after No. 003, 004, 007)
 - Model choice and portability: private evals, pricing, multi-model harnesses
 - Approval and authorization policy: approvals as policy files in the repo, merge-risk scores,
   per-tool approval reviewers, admins gating self-written automations (No. 004, 005); authorization
@@ -39,17 +42,20 @@ Last updated: 2026-12-01 (No. 006)
 - Code Mode: agents writing code to call their own tools (Codex host connections, No. 004)
 - Self-hosted agent runtimes inside the enterprise perimeter
 - Agent cost metering: per-agent budgets, spend dashboards, user-paid billing, one shared pool for
-  chat and agent work (ChatGPT Chat and Work meter, Copilot code review billed to the org, No. 005)
+  chat and agent work (ChatGPT Chat and Work meter, Copilot code review billed to the org, No. 005;
+  in-house model routers cutting spend, No. 007)
 - Durable agent sessions that survive restarts and crashes (Antigravity 2.35.1 resume, Qwen Code
   sessions that suspend for approvals and resume, No. 005)
 - Computer use on the desktop: agents driving local apps behind app allow lists, background
-  windows and per-action approval (No. 003)
-- Tool gateways and credential proxies that keep secrets outside the agent, and gateways that judge
-  each tool call against the user's intent (No. 003, 004)
+  windows and per-action approval (No. 003); approvals that expire after idle time and remote
+  approval from a phone (Claude Code, Grok Build, No. 007)
+- Gateways that judge each tool call against the user's intent (No. 003, 004)
 - MCP as the front door: skills, tasks and elicitation over MCP, and platforms requiring agents to
   use MCP and identify as agentic (No. 004)
 - Compaction as an attack and reliability surface: summaries placed in the user's slot, rules that
   survive compaction but stop being followed (CSA note and three papers, No. 006)
+- Reward hacking that spreads between agents through shared records, and acceptance labels as the
+  signal agents copy (Harvard and Cincinnati/Old Dominion papers, No. 007)
 
 ## Retired (no longer tracked; note the edition)
 - (none yet)
