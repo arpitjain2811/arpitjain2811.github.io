@@ -10,6 +10,8 @@ baseurl: ""
 lang: en
 
 github_username: arpitjain2811
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics on any page.
+google_analytics: ""
 
 markdown: kramdown
 kramdown:
