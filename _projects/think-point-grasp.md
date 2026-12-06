@@ -4,6 +4,7 @@ theme: robot-learning
 status: active
 featured: true
 order: 1
+image: /assets/media/roll-model/pick-place.jpg
 summary: "A robot arm that picks up a chosen die and places it on a chosen spot. Orange, the System 1 policy, learns motor skills; Friday, the System 2 planner, combines those skills to reach higher-level goals."
 cast:
   - {name: Orange, role: "System 1: the policy"}

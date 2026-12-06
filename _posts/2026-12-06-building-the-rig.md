@@ -6,6 +6,7 @@ series: "Think, Point, Grasp, part 0"
 project: think-point-grasp
 series_order: 0
 rig: v3
+image: /assets/img/blog/building-the-rig/og.jpg
 ---
 
 **Think, Point, Grasp** is a hands-on study of how a vision-language-action (VLA) policy learns to
