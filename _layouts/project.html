@@ -19,7 +19,6 @@ layout: default
 
   {% if p_posts.size > 0 or page.planned %}
   <section class="sub">
-    <h2>Writings</h2>
     {% if page.phases and page.planned %}
       {% for ph in page.phases %}
         {% assign items = page.planned | where: "phase", ph.id %}
@@ -33,7 +32,7 @@ layout: default
             {% if post %}<a class="journey-row" href="{{ post.url | relative_url }}">{% else %}<div class="journey-row is-coming">{% endif %}
               <span class="journey-num">{{ item.order | prepend: "0" | slice: -2, 2 }}</span>
               <span class="journey-text"><span class="journey-title">{{ post.title | default: item.title }}</span><span class="journey-summary">{{ post.subtitle | default: item.summary }}</span></span>
-              {% if post %}<span class="chip chip-strong">read</span>{% else %}<span class="mono muted small">coming</span>{% endif %}
+              {% unless post %}<span class="mono muted small">coming</span>{% endunless %}
             {% if post %}</a>{% else %}</div>{% endif %}
           </li>
         {% endfor %}
@@ -41,6 +40,7 @@ layout: default
         {% endif %}
       {% endfor %}
     {% else %}
+    <h2>Writings</h2>
     <ol class="journey">
       {% if page.planned %}
         {% for item in page.planned %}

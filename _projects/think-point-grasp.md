@@ -13,7 +13,7 @@ media:
   video: /assets/media/roll-model/pick-place.mp4
   poster: /assets/media/roll-model/pick-place.jpg
   alt: "Overhead view: the arm picks the die marked with a magenta X and places it on a cyan ring."
-  caption: "A practice attempt, sped up 2×. It picks the die with the X and sets it on the ring. This one worked; in that round, 6 of 10 made it onto the ring."
+  caption: "Sped up 2×. Orange picks the die with the X and sets it on the ring."
 # The plan in four phases. Each post names its phase; a phase can have several posts.
 phases:
   - {id: 0, title: "The setup", summary: "The arm, the cameras, the light, and the computer."}
