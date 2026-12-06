@@ -7,7 +7,6 @@ permalink: /writings/
   <header class="page-head">
     <h1>Writings</h1>
   </header>
-  {% include boiler-room-card.html %}
   {% include filters.html %}
   {% if site.posts.size > 0 %}
     <ol class="rows" data-filterable>
@@ -16,4 +15,5 @@ permalink: /writings/
   {% else %}
     <p class="muted writings-next">Posts on <a href="{{ "/projects/think-point-grasp/" | relative_url }}">Think, Point, Grasp</a> are on their way.</p>
   {% endif %}
+  <div class="series-after">{% include boiler-room-card.html %}</div>
 </section>

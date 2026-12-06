@@ -1,8 +1,13 @@
 # Newest first. `kind`: career, launch, research, community, writing, personal.
 # `links` (optional): my LinkedIn post about it (not the AWS pages), without tracking parameters.
+- date: 2026-12-06
+  kind: writing
+  text: "Published the first post on Think, Point, Grasp: Building the rig, the arm, cameras, and compute behind it."
+  links:
+    - {label: post, url: "/building-the-rig/"}
 - date: 2026-10-05
   kind: research
-  text: "orange-bot picked the right die in 19 of 20 formal trials at night (95%; Wilson interval 76–99%)."
+  text: "Orange, my arm's policy, picked the marked die in 19 of 20 formal trials at night (95%; Wilson interval 76–99%)."
 - date: 2026-10-02
   kind: career
   text: Promoted to Senior Software Engineering Manager at AWS.
