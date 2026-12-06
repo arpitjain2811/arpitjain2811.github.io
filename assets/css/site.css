@@ -455,3 +455,6 @@ ol.br-sources li .mono { display: block; }
   .br-ideas { grid-template-columns: 1fr; }
   .br-player { padding: 16px 14px; }
 }
+
+.phase-title { font-size: 22px; margin: 36px 0 4px; }
+.phase-summary { color: var(--ink-2); margin: 0 0 12px; max-width: 64ch; }

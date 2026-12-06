@@ -13,7 +13,7 @@ layout: default
       {% if post_project %}<a class="chip" href="{{ post_project.url | relative_url }}">{{ post_project.title }}</a>{% endif %}
       {% if page.rig %}<span class="chip chip-strong">rig {{ page.rig }}</span>{% endif %}
       {% for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}
-      <span class="chip">{{ content | number_of_words | divided_by: 230 | plus: 1 }} min read</span>
+      <span class="chip">{{ content | strip_html | number_of_words | divided_by: 230 | plus: 1 }} min read</span>
     </div>
   </header>
   <div class="prose">
