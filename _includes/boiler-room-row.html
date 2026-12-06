@@ -1,0 +1,15 @@
+{%- comment -%} The Boiler Room series as one row in a writings list, styled like a post. {%- endcomment -%}
+{%- assign br_latest = site.boiler_room | sort: "date" | last -%}
+{%- if br_latest -%}
+<li class="row" data-topic="agents">
+  <span class="row-when mono small muted">{{ br_latest.date | date: "%b %Y" }}</span>
+  <div class="row-body">
+    <a class="row-title" href="{{ '/writings/boiler-room/' | relative_url }}">Boiler Room</a>
+    <p class="row-summary">A newsletter on agentic software development, to read or to listen. Latest: No. {{ br_latest.number | prepend: "00" | slice: -3, 3 }}, {{ br_latest.title | escape }}.</p>
+    <div class="chips">
+      <span class="chip theme-chip t-green">Agents</span>
+      <span class="chip">series · Tuesday and Friday</span>
+    </div>
+  </div>
+</li>
+{%- endif -%}

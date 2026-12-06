@@ -60,11 +60,10 @@ title: Arpit Jain
     <a class="mono small" href="{{ '/writings/' | relative_url }}">all writings</a>
   </div>
   {% if site.posts.size > 0 %}
-    <ol class="rows">{% for post in site.posts limit: 5 %}{% include post-row.html post=post %}{% endfor %}</ol>
+    <ol class="rows">{% for post in site.posts limit: 5 %}{% include post-row.html post=post %}{% endfor %}{% include boiler-room-row.html %}</ol>
   {% else %}
     <p class="muted writings-next">Posts on <a href="{{ "/projects/think-point-grasp/" | relative_url }}">Think, Point, Grasp</a> are on their way.</p>
   {% endif %}
-  <div class="series-after">{% include boiler-room-card.html %}</div>
 </section>
 
 <section id="news" class="wrap section">
