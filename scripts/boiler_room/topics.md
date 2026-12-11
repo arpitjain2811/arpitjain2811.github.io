@@ -3,18 +3,25 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-12-08 (No. 008)
+Last updated: 2026-12-11 (No. 009)
 
 ## Core themes (always in scope)
 - Software factories: agents carrying work from ticket to verified PR, human gates, adoption;
-  factory flow and gates defined as reviewed code (Warp Factory Blueprints, No. 007)
-- Harness engineering: agents files, skills, hooks, sandboxes, guides and sensors
+  factory flow and gates defined as reviewed code (Warp Factory Blueprints, No. 007); LLM-judge
+  scoring and a scheduled agent that opens PRs against the factory definition, Open Factory Spec
+  (Warp, No. 009)
+- Harness engineering: agents files, skills, hooks, sandboxes, guides and sensors; stripping
+  rituals strong models have outgrown, measured by score and cost (Anthropic "Unhobbling agent
+  harnesses" and harness-audit/prompt-audit, No. 009)
 - Verification and code review for agent-written code: review agents, proof artifacts, merge-risk
   scoring, production as the oracle (shadow traffic, fingerprinted diffs, verifiers that get gamed;
   Anthropic's Rust migration, No. 005); merge-risk skills and agents that stamp merges (Warp,
-  Ramp, No. 007)
+  Ramp, No. 007); risk classifiers deciding how many humans review a change, tested against a year
+  of incidents and reverts (Anthropic, No. 009)
 - Loop engineering and long-running agents: goals, checkpoints, background and always-on agents
-  (promoted the always-on "teammate" entry after No. 001–003)
+  (promoted the always-on "teammate" entry after No. 001–003); proactive agents that message the
+  user first (Claude Duet out of preview, No. 009); async tools so agents keep working while a tool
+  runs (No. 009)
 - Manager agents and multi-agent orchestration: a lead or coordinating agent assigning work to
   workers (promoted after No. 002, 004, 005)
 - AI-first team structures and roles: team size, reviewer load, hiring, measuring productivity
@@ -23,7 +30,10 @@ Last updated: 2026-12-08 (No. 008)
   secrets within an agent's reach and agent-framework supply chain (No. 005); tool gateways and
   credential proxies that keep secrets outside the agent (promoted after No. 003, 004, 007);
   container escape tests where misconfigured containers fell and hardened runc and gVisor held
-  (Escape, No. 008)
+  (Escape, No. 008); one short-lived OAuth credential per agent instead of shared service accounts
+  (Workload Authorization Grant draft, No. 009); sandboxes that hide saved logins by default
+  (Claude Code 2.1.341, No. 009); installed coding agents hijacked by malware to steal browser
+  data (ClickFix and OpenCode, No. 009)
 - Model choice and portability: private evals, pricing, multi-model harnesses
 - Approval and authorization policy: approvals as policy files in the repo, merge-risk scores,
   per-tool approval reviewers, admins gating self-written automations (No. 004, 005); authorization
@@ -35,21 +45,24 @@ Last updated: 2026-12-08 (No. 008)
   windows and per-action approval (No. 003); approvals that expire after idle time and remote
   approval from a phone (No. 007); OS version floors and app deny lists (Claude Code, No. 008)
   (promoted after No. 003, 007, 008)
+- Code Mode: agents writing code to call their own tools (Codex host connections, No. 004;
+  background and fork commands in Claude Code's Code Mode, No. 008; Copilot programmatic tool
+  calling, where every call in the program still passes permissions and hooks, No. 009)
+  (promoted after No. 004, 008, 009)
 
 ## Systems to track (coding agents and agent apps)
-- Claude Code, Claude apps and Claude Managed Agents (Anthropic)
+- Claude Code, Claude apps, Claude Duet, Claude Tag and Claude Managed Agents (Anthropic)
 - Codex and ChatGPT agent features (OpenAI)
 - Grok Build, formerly Cursor (SpaceX): desktop app, rebuilt Agents Window, TUI
 - Devin (Cognition)
-- Gemini Enterprise, Gemini apps, Antigravity and Stitch Loop (Google)
+- Gemini agent and minis, Gemini Enterprise, Gemini apps, Antigravity and Stitch Loop (Google)
 - GitHub Copilot and Microsoft Copilot (Autopilot, Cowork)
 - Perplexity Computer and Teammates
 - Warp, Augment, Factory, Mastra and other software-factory platforms
 
 ## Emerging (watch; promote to core once covered in 3+ editions)
-- Code Mode: agents writing code to call their own tools (Codex host connections, No. 004;
-  background and fork commands in Claude Code's Code Mode, No. 008)
-- Self-hosted agent runtimes inside the enterprise perimeter
+- Self-hosted agent runtimes inside the enterprise perimeter (pausing a self-hosted Managed
+  Agents deployment with one request, No. 009)
 - Agent cost metering: per-agent budgets, spend dashboards, user-paid billing, one shared pool for
   chat and agent work (ChatGPT Chat and Work meter, Copilot code review billed to the org, No. 005;
   in-house model routers cutting spend, No. 007; personal API keys instead of plan quota,
@@ -66,6 +79,9 @@ Last updated: 2026-12-08 (No. 008)
 - Tripwires and deception for agent containment: honeytokens in secrets, hostnames and unshared
   folders, caught by an inference hook that aborts the response; warnings about possible decoys
   that deter on their own (Anthropic, Wehner and Kraprayoon, CSO, No. 008)
+- Minimal harnesses and the bitter lesson: fewer rules and general tools beating elaborate
+  scaffolding, raw logs plus search beating memory systems (Anthropic unhobbling playbook,
+  Microsoft Freehand, Hatchery, No. 009)
 - Portable agent setup across vendors: agents files, skills, plugins and shared knowledge that
   move between agents while memory stays private (Interoperable Context letter, No. 008)
 
