@@ -3,7 +3,7 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-12-15 (No. 010)
+Last updated: 2026-12-18 (No. 011)
 
 ## Core themes (always in scope)
 - Software factories: agents carrying work from ticket to verified PR, human gates, adoption;
@@ -18,13 +18,17 @@ Last updated: 2026-12-15 (No. 010)
   Anthropic's Rust migration, No. 005); merge-risk skills and agents that stamp merges (Warp,
   Ramp, No. 007); risk classifiers deciding how many humans review a change, tested against a year
   of incidents and reverts (Anthropic, No. 009); testing review rules against a repo's own past
-  bug-introducing PRs for recall and noise (Claude Code /eval-builder, No. 010)
+  bug-introducing PRs for recall and noise (Claude Code /eval-builder, No. 010); one-step checks an
+  agent can run itself (Osmani testing guide, No. 011); merge agents that fix review comments under
+  an organization policy (GitHub Agent Merge, No. 011)
 - Loop engineering and long-running agents: goals, checkpoints, background and always-on agents
   (promoted the always-on "teammate" entry after No. 001–003); proactive agents that message the
   user first (Claude Duet out of preview, No. 009); async tools so agents keep working while a tool
   runs (No. 009); persistent mode letting one request run for hours (GPT-6.3 Astra, No. 010)
 - Manager agents and multi-agent orchestration: a lead or coordinating agent assigning work to
-  workers (promoted after No. 002, 004, 005)
+  workers (promoted after No. 002, 004, 005); team scaling factors, first-to-claim rules with expiry,
+  written rules for shared limits, one coordinator beating teams of peers (Anthropic scaling,
+  governance and "worse together" studies, No. 011)
 - AI-first team structures and roles: team size, reviewer load, hiring, measuring productivity
 - Agent security and identity: sandboxes, permissions, prompt injection, OAuth, delegated user
   identity and per-agent IDs with a named owner (promoted the identity entry after No. 001–003);
@@ -35,7 +39,8 @@ Last updated: 2026-12-15 (No. 010)
   (Workload Authorization Grant draft, No. 009); sandboxes that hide saved logins by default
   (Claude Code 2.1.341, No. 009); installed coding agents hijacked by malware to steal browser
   data (ClickFix and OpenCode, No. 009); agent config files as an attack path, with worms planting
-  session-start hooks, always-on rules and folder-open tasks (AI Hulud, No. 010)
+  session-start hooks, always-on rules and folder-open tasks (AI Hulud, No. 010); skill rotsquatting,
+  where skills point agents at package names nobody owns (Bloom, No. 011)
 - Model choice and portability: private evals, pricing, multi-model harnesses
 - Approval and authorization policy: approvals as policy files in the repo, merge-risk scores,
   per-tool approval reviewers, admins gating self-written automations (No. 004, 005); authorization
@@ -43,7 +48,9 @@ Last updated: 2026-12-15 (No. 010)
   must-hold deny rules in managed settings (No. 006) (promoted after No. 004–006); what a hook or
   safety check does when it fails, fail-open or fail-closed (Antigravity 2.39, Claude Code
   headless runs, Codex onFailure, No. 008); built-in refusals for destructive deletes and allow
-  rules that no longer stretch through xargs (Claude Code 2.1.347, No. 010)
+  rules that no longer stretch through xargs (Claude Code 2.1.347, No. 010); command deny rules
+  skipped by heredocs, pipes and script files (Adversa, No. 011); rules on a single MCP tool
+  parameter (Claude Code 2.1.352, No. 011)
 - Computer use on the desktop: agents driving local apps behind app allow lists, background
   windows and per-action approval (No. 003); approvals that expire after idle time and remote
   approval from a phone (No. 007); OS version floors and app deny lists (Claude Code, No. 008)
