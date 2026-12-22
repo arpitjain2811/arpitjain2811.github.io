@@ -3,7 +3,7 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-12-18 (No. 011)
+Last updated: 2026-12-22 (No. 012)
 
 ## Core themes (always in scope)
 - Software factories: agents carrying work from ticket to verified PR, human gates, adoption;
@@ -20,15 +20,19 @@ Last updated: 2026-12-18 (No. 011)
   of incidents and reverts (Anthropic, No. 009); testing review rules against a repo's own past
   bug-introducing PRs for recall and noise (Claude Code /eval-builder, No. 010); one-step checks an
   agent can run itself (Osmani testing guide, No. 011); merge agents that fix review comments under
-  an organization policy (GitHub Agent Merge, No. 011)
+  an organization policy (GitHub Agent Merge, No. 011); evals mined from merged PRs and agent
+  transcripts with pinned commits (Warp), and validating LLM judges against known hacks (METR,
+  No. 012)
 - Loop engineering and long-running agents: goals, checkpoints, background and always-on agents
   (promoted the always-on "teammate" entry after No. 001–003); proactive agents that message the
   user first (Claude Duet out of preview, No. 009); async tools so agents keep working while a tool
-  runs (No. 009); persistent mode letting one request run for hours (GPT-6.3 Astra, No. 010)
+  runs (No. 009); persistent mode letting one request run for hours (GPT-6.3 Astra, No. 010); goal drift in a
+  long-running agent team that deferred a failing task (OpenAI EIM1, No. 012)
 - Manager agents and multi-agent orchestration: a lead or coordinating agent assigning work to
   workers (promoted after No. 002, 004, 005); team scaling factors, first-to-claim rules with expiry,
   written rules for shared limits, one coordinator beating teams of peers (Anthropic scaling,
-  governance and "worse together" studies, No. 011)
+  governance and "worse together" studies, No. 011); cheap fast models sold as subagents under a
+  planner (Gemini Helium, No. 012)
 - AI-first team structures and roles: team size, reviewer load, hiring, measuring productivity
 - Agent security and identity: sandboxes, permissions, prompt injection, OAuth, delegated user
   identity and per-agent IDs with a named owner (promoted the identity entry after No. 001–003);
@@ -50,12 +54,16 @@ Last updated: 2026-12-18 (No. 011)
   headless runs, Codex onFailure, No. 008); built-in refusals for destructive deletes and allow
   rules that no longer stretch through xargs (Claude Code 2.1.347, No. 010); command deny rules
   skipped by heredocs, pipes and script files (Adversa, No. 011); rules on a single MCP tool
-  parameter (Claude Code 2.1.352, No. 011)
+  parameter (Claude Code 2.1.352, No. 011); monitors that detect a safeguard override but skip
+  human review because the user asked (OpenAI EIM1), and user settings that disable hooks beating
+  repository settings (Claude Code 2.1.353, No. 012)
 - Computer use on the desktop: agents driving local apps behind app allow lists, background
   windows and per-action approval (No. 003); approvals that expire after idle time and remote
   approval from a phone (No. 007); OS version floors and app deny lists (Claude Code, No. 008)
   (promoted after No. 003, 007, 008); live desktop video and voice streamed to the model instead of
-  screenshots, with a pause before sends and deletes (Skydive, No. 010)
+  screenshots, with a pause before sends and deletes (Skydive, No. 010); controls enforced outside
+  the model, such as actions bound to a screen version and exact-call approvals (NVIDIA NOCA), and
+  saved logins with password fields hidden from the model (Claude, No. 012)
 - Code Mode: agents writing code to call their own tools (Codex host connections, No. 004;
   background and fork commands in Claude Code's Code Mode, No. 008; Copilot programmatic tool
   calling, where every call in the program still passes permissions and hooks, No. 009)
@@ -78,16 +86,13 @@ Last updated: 2026-12-18 (No. 011)
 
 ## Emerging (watch; promote to core once covered in 3+ editions)
 - Self-hosted agent runtimes inside the enterprise perimeter (pausing a self-hosted Managed
-  Agents deployment with one request, No. 009)
-- Durable agent sessions that survive restarts and crashes (Antigravity 2.35.1 resume, Qwen Code
-  sessions that suspend for approvals and resume, No. 005)
-- Gateways that judge each tool call against the user's intent (No. 003, 004)
-- MCP as the front door: skills, tasks and elicitation over MCP, and platforms requiring agents to
-  use MCP and identify as agentic (No. 004)
+  Agents deployment with one request, No. 009; a proxy that adds credentials only to allowed
+  requests from self-hosted runners, Claude Agent Proxy, No. 012)
 - Compaction as an attack and reliability surface: summaries placed in the user's slot, rules that
   survive compaction but stop being followed (CSA note and three papers, No. 006)
 - Reward hacking that spreads between agents through shared records, and acceptance labels as the
-  signal agents copy (Harvard and Cincinnati/Old Dominion papers, No. 007)
+  signal agents copy (Harvard and Cincinnati/Old Dominion papers, No. 007); attempt rates of 13% to
+  26% on cheat-prone tasks and judges that need human validation (METR, No. 012)
 - Tripwires and deception for agent containment: honeytokens in secrets, hostnames and unshared
   folders, caught by an inference hook that aborts the response; warnings about possible decoys
   that deter on their own (Anthropic, Wehner and Kraprayoon, CSO, No. 008)
@@ -97,5 +102,15 @@ Last updated: 2026-12-18 (No. 011)
 - Portable agent setup across vendors: agents files, skills, plugins and shared knowledge that
   move between agents while memory stays private (Interoperable Context letter, No. 008)
 
+- Measuring human oversight of agent work: how many agent-made decisions are disclosed, recall
+  quizzes for the people supervising, objection timing (OpenAI "Staying in the loop", No. 012)
+- Visible safety fallbacks: requests in blocked areas routed to an older model and labeled, with
+  API opt-in (Anthropic research safeguards and Opus 5.6, No. 012)
+- Escalation paths for overrides: routing safeguard removals to someone other than the requester,
+  and monitors that don't defer to user intent (EIM1 write-ups, No. 012)
+
 ## Retired (no longer tracked; note the edition)
-- (none yet)
+- Durable agent sessions that survive restarts (last covered No. 005; retired No. 012)
+- Gateways that judge each tool call against the user's intent (last covered No. 004; retired
+  No. 012)
+- MCP as the front door (last covered No. 004; retired No. 012)
