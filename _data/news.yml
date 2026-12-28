@@ -1,5 +1,10 @@
 # Newest first. `kind`: career, launch, research, community, writing, personal.
 # `links` (optional): my LinkedIn post about it (not the AWS pages), without tracking parameters.
+- date: 2026-12-28
+  kind: writing
+  text: "Published part 1 of Think, Point, Grasp: Follow the X, on teaching a robot arm to pick up the die you point at."
+  links:
+    - {label: post, url: "/follow-the-x/"}
 - date: 2026-12-06
   kind: writing
   text: "Published the first post on Think, Point, Grasp: Building the rig, the arm, cameras, and compute behind it."

@@ -15,7 +15,7 @@ the arm must pick up that die and place it where a second mark, a ring, points.
 
 Dice make a strict test. They are small (about 25 pixels across in the overhead image) and identical
 apart from their pips, so the policy can't pick the right one by shape or color. It has to follow the
-mark. That cleanly splits the problem in two:
+mark. That splits the problem in two:
 
 - **Orange**, the *System 1* policy, decides *how* to move. It is currently a fine-tuned SmolVLA model.
   From two camera images, the arm's joint positions, and one fixed instruction per skill ("pick up the
@@ -25,8 +25,6 @@ mark. That cleanly splits the problem in two:
 - **Friday**, the *System 2* planner, decides *what* to do: which die to mark, where it should go, and
   whether each attempt worked. Friday never sends a motor command. The marks in the image are the only
   thing passed between the two.
-
-This post covers the hardware Orange runs on and the three camera setups it took to get there.
 
 **Two lessons from the setup:**
 
@@ -41,18 +39,26 @@ This post covers the hardware Orange runs on and the three camera setups it took
    moves leaves the arm standing still, and the evaluation ends up measuring the computer instead of
    the policy.
 
+<nav class="toc" markdown="1" aria-label="Contents">
+**Contents**
+
+* contents
+{:toc}
+</nav>
+
 ## 1. The setup today
 
 **The arm.** An SO-101, sold as a pair: a *leader* arm moved by hand and a *follower* arm that copies
 it. Each has six motors (five joints and the gripper). Demonstrations are recorded by teleoperation:
 moving the leader through the task while the follower's joint positions, both camera streams, and the
 commands are logged at 30 frames per second. In the current phase, Orange learns from these
-demonstrations by imitation; later phases add learning from its own attempts.
+demonstrations by imitation learning; later phases add learning from its own attempts.
 
 <figure>
   <img src="/assets/img/blog/building-the-rig/so101-wowrobo.jpg" alt="Two orange 3D-printed robot arms side by side, with a small camera board and its cable in front. Left: the leader arm, with a handle in place of a gripper. Right: the follower arm, with a two-finger gripper." loading="lazy">
   <figcaption>Figure 1: The SO-101 as it arrives assembled: the leader (left), moved by hand, the follower (right), which copies it, and the wrist camera (front). Photo: <a href="https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1">WowRobo</a>.</figcaption>
 </figure>
+
 
 **The overhead camera.** An OAK-D Lite in front of the arm, looking down at the mat and streaming
 640×480 color images. I chose it for its onboard compute and stereo depth, to leave room for later
@@ -79,7 +85,7 @@ This is what Orange sees: the two camera images, with Friday's marks drawn on th
 
 <figure>
   <img src="/assets/img/blog/building-the-rig/fig-what-orange-sees.jpg" alt="Three copies of the same overhead frame. Left: as the camera captured it, with the gripper above a die. Middle: a magenta X drawn on that die. Right: a small cyan ring drawn on an empty spot of the mat." loading="lazy">
-  <figcaption>Figure 2: The overhead view as captured (left), with the X that says which die to pick (middle), and with the ring that says where to place it (right). The ring is drawn on the same frame for comparison; in a real place, the die is already in the jaws. Part 1 explains the marks.</figcaption>
+  <figcaption>Figure 2: The overhead view as captured (left), with the X that says which die to pick (middle), and with the ring that says where to place it (right). In a real place, the die is already in the jaws when the ring appears.</figcaption>
 </figure>
 
 ## 2. Three camera setups
@@ -121,7 +127,7 @@ before the grasp) by 27% to 68%, depending on the policy tested. On top, the die
 
 Finally, I put the dice in a fresh layout for every demonstration, so the policy couldn't learn "the
 marked die is usually over there," and recorded both by day and at night: 160 demonstrations. Every
-policy in part 1 after the first trained on this setup.
+policy in the next parts was trained on this setup.
 
 ## 3. Compute
 
@@ -155,5 +161,5 @@ datasets live on the Hugging Face Hub.
 
 Everything except the computer comes to about $545.
 
-Next, part 1 covers teaching Orange to pick up the marked die and put it where
-the ring points, and what it took to get from 27% to over 90%.
+Next, Orange learns to pick up whichever die carries the X, and goes from 35% to 85%:
+[Follow the X](/follow-the-x/).

@@ -119,8 +119,9 @@
     btn.type = "button";
     btn.className = "zoom";
     btn.setAttribute("aria-haspopup", "dialog");
-    img.parentNode.insertBefore(btn, img);
-    btn.appendChild(img);
+    var box = img.closest("picture") || img;
+    box.parentNode.insertBefore(btn, box);
+    btn.appendChild(box);
     btn.addEventListener("click", function () {
       var fc = img.closest("figure").querySelector("figcaption");
       big.src = img.currentSrc || img.src;

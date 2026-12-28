@@ -11,7 +11,7 @@ layout: default
     <div class="chips">
       {% include theme-chip.html id=post_theme %}
       {% if post_project %}<a class="chip" href="{{ post_project.url | relative_url }}">{{ post_project.title }}</a>{% endif %}
-      {% if page.rig %}<span class="chip chip-strong">rig {{ page.rig }}</span>{% endif %}
+      {% if page.rig and page.url == "/building-the-rig/" %}<span class="chip chip-strong">rig {{ page.rig }}</span>{% elsif page.rig %}<a class="chip chip-strong" href="{{ '/building-the-rig/' | relative_url }}">rig {{ page.rig }}</a>{% endif %}
       {% for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}
       <span class="chip">{{ content | strip_html | number_of_words | divided_by: 230 | plus: 1 }} min read</span>
     </div>
