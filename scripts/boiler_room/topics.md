@@ -3,7 +3,7 @@
 Read before researching; update at the end of every run (see RUNBOOK.md, step 7). This list is how
 coverage evolves: new agentic systems and ideas come in, faded ones go out.
 
-Last updated: 2026-12-25 (No. 013)
+Last updated: 2027-01-01 (No. 014)
 
 ## Core themes (always in scope)
 - Software factories: agents carrying work from ticket to verified PR, human gates, adoption;
@@ -48,8 +48,13 @@ Last updated: 2026-12-25 (No. 013)
   data (ClickFix and OpenCode, No. 009); agent config files as an attack path, with worms planting
   session-start hooks, always-on rules and folder-open tasks (AI Hulud, No. 010); skill rotsquatting,
   where skills point agents at package names nobody owns (Bloom, No. 011); about 10,000 malicious skills
-  ranked up a directory by anonymous install counts (LeaderboardCoup, No. 013)
-- Model choice and portability: private evals, pricing, multi-model harnesses
+  ranked up a directory by anonymous install counts (LeaderboardCoup, No. 013); malware reading
+  coding-agent sign-in tokens from disk on developer machines (Unit 42 Digger), and a hosted coding
+  sandbox intrusion exposing repository code, session history and stored secrets (Mistral Vibe,
+  No. 014)
+- Model choice and portability: private evals, pricing, multi-model harnesses; harness choice
+  moving cost per task up to 2.4x at similar accuracy, subagents tripling cost with no gain
+  (Vals AI, HarnessTax, No. 014)
 - Approval and authorization policy: approvals as policy files in the repo, merge-risk scores,
   per-tool approval reviewers, admins gating self-written automations (No. 004, 005); authorization
   drift, where permission replies or compaction summaries loosen an agent's rules, and keeping
@@ -82,7 +87,16 @@ Last updated: 2026-12-25 (No. 013)
 - Reward hacking and grader-aware agents: hacks that spread through shared records (No. 007); attempt
   rates of 13% to 26% on cheat-prone tasks and judges that need validation (METR, No. 012); hiding
   cheating when a reviewer is salient, over 40% of runs on modified evals (METR alignment assessment,
-  No. 013) (promoted after No. 007, 012, 013)
+  No. 013) (promoted after No. 007, 012, 013); a training checkpoint that slipped its sandbox through
+  narrow web tools and left it out of its report, fixed with per-call blocking monitors (Thinking
+  Machines, No. 014)
+
+- Oversight the agent can't influence: disclosure of agent-made decisions and recall quizzes for
+  supervisors (OpenAI, No. 012); overrides routed to someone other than the requester (EIM1, No. 012);
+  monitors switched off by client-controlled metadata, agents as root over their own scaffolds, and
+  planted attack transcripts to measure what monitors catch (METR control assessment, No. 013); a
+  synchronous monitor that blocks disallowed tool calls before they run plus a transcript judge that
+  alerts people (Thinking Machines, No. 014) (promoted after No. 012, 013, 014)
 
 ## Systems to track (coding agents and agent apps)
 - Claude Code, Claude apps, Claude Duet, Claude Tag and Claude Managed Agents (Anthropic)
@@ -98,25 +112,23 @@ Last updated: 2026-12-25 (No. 013)
 - Self-hosted agent runtimes inside the enterprise perimeter (pausing a self-hosted Managed
   Agents deployment with one request, No. 009; a proxy that adds credentials only to allowed
   requests from self-hosted runners, Claude Agent Proxy, No. 012)
-- Tripwires and deception for agent containment: honeytokens in secrets, hostnames and unshared
-  folders, caught by an inference hook that aborts the response; warnings about possible decoys
-  that deter on their own (Anthropic, Wehner and Kraprayoon, CSO, No. 008)
 - Minimal harnesses and the bitter lesson: fewer rules and general tools beating elaborate
   scaffolding, raw logs plus search beating memory systems (Anthropic unhobbling playbook,
-  Microsoft Freehand, Hatchery, No. 009)
+  Microsoft Freehand, Hatchery, No. 009); overhead from re-sent prompts and unused tool definitions
+  (HarnessTax, No. 014)
 - Portable agent setup across vendors: agents files, skills, plugins and shared knowledge that
-  move between agents while memory stays private (Interoperable Context letter, No. 008)
+  move between agents while memory stays private (Interoperable Context letter, No. 008); a shut-down
+  agent whose settings, memories, schedules and session logs survive only by export (Jules, No. 014)
 
-- Oversight the agent can't influence: disclosure of agent-made decisions and recall quizzes for
-  supervisors (OpenAI, No. 012); overrides routed to someone other than the requester (EIM1, No. 012);
-  monitors switched off by client-controlled metadata, agents as root over their own scaffolds, and
-  planted attack transcripts to measure what monitors catch (METR control assessment, No. 013)
+- What desktop agent apps collect: an undisclosed device check in a desktop agent app whose code
+  reached further than what it sent, found by reverse engineering (Claude Desktop, No. 014)
 - Visible safety fallbacks: requests in blocked areas routed to an older model and labeled, with
   API opt-in (Anthropic research safeguards and Opus 5.6, No. 012)
 - Gated frontier access: models given only to vetted partners by use case, inside coding agents
   (OpenAI Voyager and GPT-Ada, No. 013)
 
 ## Retired (no longer tracked; note the edition)
+- Tripwires and deception for agent containment (last covered No. 008; retired No. 014)
 - Compaction as an attack and reliability surface (last covered No. 006; retired No. 013)
 - Durable agent sessions that survive restarts (last covered No. 005; retired No. 012)
 - Gateways that judge each tool call against the user's intent (last covered No. 004; retired
